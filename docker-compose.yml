@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  token-rds:
+    image: mysql:8
+    container_name: token-rds
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: token
+      MYSQL_USER: token
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: password
+    volumes:
+      - ./data/token-rds:/var/lib/mysql
+    networks:
+      - token-rds
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -P 3306 -u token -p'password' | grep 'mysqld is alive' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  token-rds:
+    name: token-rds

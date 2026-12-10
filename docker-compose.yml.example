@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  boilerplate-rds:
+    image: mysql:8
+    container_name: boilerplate-rds
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: boilerplate
+      MYSQL_USER: boilerplate
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: password
+    volumes:
+      - ./data/boilerplate-rds:/var/lib/mysql
+    networks:
+      - boilerplate-rds
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -P 3306 -u boilerplate -p'password' | grep 'mysqld is alive' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  boilerplate-rds:
+    name: boilerplate-rds

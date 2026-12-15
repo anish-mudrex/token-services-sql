@@ -31,10 +31,11 @@ install:	## Install all dependencies
 	@pipenv install --dev
 
 .PHONY: migrate
-migrate:	## Generate a migration file using message passed in MESSAGE
-		## Usage: make migrate MESSAGE=1 
-		## This will create a migration file with name: 1_{alembic_version}.py
-	flask db migrate -m "$(MESSAGE)"
+migrate:	## Generate a migration file using optional message passed in MESSAGE
+		## Usage: make migrate [MESSAGE="add totp tables"]
+		## This will create a migration file with name: 0001_{alembic_version}_add_totp_tables.py
+		## The index is the highest existing index + 1, padded to 4 digits
+	@./migrate.sh "$(MESSAGE)"
 
 .PHONY: upgrade
 upgrade:	## Run all migrations

@@ -30,8 +30,9 @@ $ make install
 1. Run the following command in the root of the repository to create a migration against your local database:
 ```sh
 $ make shell/start
-$ make migrate MESSAGE=1
+$ make migrate MESSAGE="add totp tables"
 ```
+This creates `migrations/versions/0001_{alembic_version}_add_totp_tables.py`. The index is the highest existing index + 1, padded to 4 digits.
 
 2. Run the following command in the root of the repository to run migrations against your local database:
 ```sh
